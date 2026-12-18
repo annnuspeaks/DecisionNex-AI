@@ -22,7 +22,7 @@
 | Product | ChatGPT-style business decision assistant with guided business workflows |
 | Primary channel | Web application |
 | Secondary channel | WhatsApp conversational assistant, subject to WhatsApp Business Platform access and configuration |
-| Core business workflows | 5, shown as always-available guided options |
+| Core business workflows | 4 priority workflows, shown alongside **Anything Else** |
 | General entry | Sixth option: **Anything Else** |
 | Data strategy | Publicly available datasets for model development and demo; never imply access to private company data |
 | Frontend | React + Vite + React Router |
@@ -31,10 +31,10 @@
 | Model serving | Shared backend services used by the web UI and, when integrated, WhatsApp |
 | Deployment target | Vercel for frontend; backend deployment must be verified for Python/model compatibility before choosing the final host |
 | Execution method | Agile SDLC: Plan → Build → Test → Review → Accept |
-| Hands-on time | 10–15 focused hours is the initial planning target, not a guarantee that all five mature ML products can be completed in that time |
+| Hands-on time | 10–15 focused hours is the initial planning target, not a guarantee that all four priority workflows can be completed in that time |
 | Current stage | **Phase 1 — scope and workflow definition** |
 
-> **Reality check:** Five business workflows can be present and meaningfully functional in the prototype, but they do not all need separate, deeply optimized ML models. Prioritize a reliable end-to-end path for each workflow, reuse common validation/analytics services, and clearly label any workflow that is a baseline or limited prototype. Never claim a capability is complete until it passes its acceptance tests.
+> **Reality check:** The prototype has four priority business workflows, but they do not all need separate, deeply optimized ML models. Prioritize reliable end-to-end paths, reuse common validation/analytics services, and clearly label any workflow that is a baseline or limited prototype. Never claim a capability is complete until it passes its acceptance tests.
 
 ## 1. Product Definition — Keep This Consistent
 
@@ -52,20 +52,20 @@ DecisionNex AI helps small-business owners and non-technical business teams turn
 
 ### Welcome experience
 
-The assistant should greet the user, ask for their name optionally, and then ask **“How may I assist you today?”** Present six clear options:
+The assistant should greet the user, ask for their name optionally, and then ask **“How may I assist you today?”** Present the four priority workflows and the separate **Anything Else** entry:
 
 1. **Customer Churn & Retention** — identify customers at risk and explore retention actions.
 2. **Customer Segmentation** — group customers using relevant behaviour or transaction features.
-3. **Sales & Demand Forecasting** — analyse historical sales and, where the data supports it, forecast future demand.
-4. **Offers & Recommendation Targeting** — identify suitable customer/product/offer opportunities from available data.
-5. **Loss, Risk & Anomaly Detection** — flag unusual patterns and investigate possible sources of loss or risk.
+3. **Offer & Campaign Recommendations** — identify suitable customer groups for targeted offers and campaigns, based on available fields and evidence.
 6. **Anything Else** — accept a free-text business question, clarify the goal, and provide only analysis the system can support; otherwise explain the limitation and suggest the data or capability needed.
 
-The five core options must be visible and selectable. They must not be presented as five fully mature capabilities unless each implemented workflow actually passes its tests.
+**Frozen 1.1.5 scope decision:** The four priority workflows are **Customer Churn & Retention**, **Customer Segmentation**, **Offer & Campaign Recommendations**, and **Customer Prioritisation / At-Risk Customer Focus**. **Sales & Demand Forecasting** and **Loss, Risk & Anomaly Detection** are not core options for this hackathon MVP; revisit them only after the four priority workflows are stable. The separate general-entry option remains **Anything Else**.
+
+The four priority workflows must be visible and selectable alongside **Anything Else**. Do not present any workflow as fully implemented unless it passes its tests.
 
 ### Common user journey
 
-1. Greet the user and show the six options.
+1. Greet the user and show the four priority workflows plus “Anything Else”.
 2. User chooses a workflow or types a question.
 3. Assistant asks only for the data/context required by that workflow.
 4. User enters figures or uploads a supported CSV.
@@ -85,7 +85,7 @@ The five core options must be visible and selectable. They must not be presented
 - [ ] Do not claim that public demo data represents a particular company's private data.
 - [ ] Do not hard-code example outputs and present them as live model predictions.
 - [ ] A model prediction is not proof of causation. Recommendations must be framed as evidence-informed suggestions to test.
-- [ ] All five core options must be accessible in the UI. Their actual capabilities and limitations must be transparent.
+- [ ] All four priority workflows and the “Anything Else” entry must be accessible in the UI. Their actual capabilities and limitations must be transparent.
 - [ ] “Anything Else” must not pretend to solve every possible business problem; it must clarify, answer within capability, or state the limitation.
 - [ ] Use the minimum necessary inputs, but never omit a field required by the selected analysis.
 - [ ] Validate inputs at both UI and API layers.
@@ -103,7 +103,7 @@ The five core options must be visible and selectable. They must not be presented
 
 | Phase | Focus | Suggested timebox | Exit condition |
 |---|---|---:|---|
-| 1 | Scope, workflows, data and API decisions | 1–1.5 h | Target users, five workflows, data plan and boundaries agreed |
+| 1 | Scope, workflows, data and API decisions | 1–1.5 h | Target users, four priority workflows, data plan and boundaries agreed |
 | 2 | Public data and core analytics/model services | 3–4 h | Each in-scope workflow has a tested analysis path or an explicitly documented blocker |
 | 3 | Conversational web UI | 2–3 h | Six options, guided questions, data entry/upload and results work |
 | 4 | Backend, integration and channel readiness | 2–3 h | UI calls validated APIs; WhatsApp is integrated only if prerequisites are available |
@@ -119,16 +119,15 @@ These are planning estimates, not guarantees. If time becomes constrained, prese
 
 ## 1.1 — Lock the problem, workflows and MVP
 
-- [ ] Confirm the final hackathon problem statement and keep the official problem wording in the project notes.
-- [ ] Freeze the one-sentence product goal.
-- [ ] Confirm the target users and the real decision-making problem they face.
-- [ ] Confirm the assistant-first experience: greeting → “How may I assist you?” → six options → workflow-specific questions → analysis → recommendations.
-- [ ] Define the five core workflows and their minimum acceptable behaviour:
-  - [ ] **Churn & Retention:** use a suitable public customer-churn dataset; define the target label and input schema; return a churn-risk prediction only if supported by the trained model; give evidence-linked retention suggestions.
-  - [ ] **Customer Segmentation:** use customer-level public data; select sensible features; create and explain segments using a clustering or other justified segmentation method; avoid presenting arbitrary cluster IDs as meaningful labels without interpretation.
-  - [ ] **Sales & Demand Forecasting:** use public historical sales data; establish a simple baseline; only forecast when there are enough suitable time-ordered observations; explain forecast horizon and limitations.
-  - [ ] **Offers & Recommendation Targeting:** use public transaction/customer/product data if available; produce a defensible product/customer/offer ranking or targeting analysis; do not claim causal uplift without experimental evidence.
-  - [ ] **Loss, Risk & Anomaly Detection:** use public transaction/operations data or a justified statistical baseline; flag unusual observations and explain why they were flagged; do not label every anomaly as confirmed fraud or loss.
+- [x] Confirm the final hackathon problem statement and keep the official problem wording in the project notes. (See `docs/PROJECT_NOTES.md`.)
+- [x] Freeze the one-sentence product goal.
+- [x] Confirm the target users and the real decision-making problem they face.
+- [x] Confirm the assistant-first experience: greeting → “How may I assist you?” → four priority workflows plus “Anything Else” → workflow-specific questions → analysis → recommendations.
+- [x] 1.1.5 Confirm the four priority workflows and explicitly defer Sales & Demand Forecasting and Loss, Risk & Anomaly Detection:
+  - [x] **Churn & Retention:** use a suitable public customer-churn dataset; define the target label and input schema; return a churn-risk prediction only if supported by the trained model; give evidence-linked retention suggestions.
+  - [x] **Customer Segmentation:** use customer-level public data; select sensible features; create and explain segments using a clustering or other justified segmentation method; avoid presenting arbitrary cluster IDs as meaningful labels without interpretation.
+  - [ ] **Offer & Campaign Recommendations:** use public transaction/customer/product data if available; produce a defensible customer/offer ranking or targeting analysis; do not claim causal uplift without experimental evidence.
+  - [ ] **Customer Prioritisation / At-Risk Customer Focus:** rank or shortlist customers using explicit risk/value/priority criteria supported by available data; explain the ranking drivers and limitations.
 - [ ] Define **Anything Else** as a safe general entry point: clarify the question, identify required data, answer with supported analysis, or state the limitation. It is not a promise of universal problem-solving.
 - [ ] For each workflow, define the minimum input fields, data types, accepted ranges/categories, outputs and error states.
 - [ ] Decide which workflows use a trained ML model and which may use transparent statistical/rule-based analysis for the prototype.
@@ -139,7 +138,7 @@ These are planning estimates, not guarantees. If time becomes constrained, prese
 
 ### Initial “Not in MVP” boundary
 
-- [ ] No claim that five separate models are production-grade or universally accurate.
+- [ ] No claim that four separate models are production-grade or universally accurate.
 - [ ] No direct connection to private company systems or confidential company datasets.
 - [ ] No guaranteed revenue growth, churn reduction, loss reduction or other business outcome.
 - [ ] No unsupported causal claims or fabricated explanations.
@@ -185,7 +184,7 @@ DecisionNex-AI/
 
 ## 1.3 — Decision notes and API contract
 
-- [ ] Create `PROJECT_DECISIONS.md` with the problem, users, five workflows, input/output definitions, public datasets, chosen methods, MVP boundary, channel plan and deployment decision.
+- [ ] Create `PROJECT_DECISIONS.md` with the problem, users, four priority workflows, input/output definitions, public datasets, chosen methods, MVP boundary, channel plan and deployment decision.
 - [ ] Create `API_CONTRACT.md` with endpoint names, request/response examples, validation errors and common response shape.
 - [ ] Define a consistent response structure where appropriate: workflow, summary, findings, model/statistical outputs, recommendations, assumptions, limitations and validation warnings.
 - [ ] Agree on the API contract before frontend/backend integration.
@@ -194,7 +193,7 @@ DecisionNex-AI/
 ### Phase 1 exit gate
 
 - [ ] Product goal and target users are unambiguous.
-- [ ] Five core workflows and the sixth “Anything Else” entry are defined.
+- [ ] Four priority workflows and the separate “Anything Else” entry are defined.
 - [ ] Public data source and target/input schema are identified for each workflow intended to be demonstrated.
 - [ ] MVP and “Not in MVP” boundaries are written down.
 - [ ] Web and WhatsApp channel responsibilities are clear.
@@ -243,7 +242,7 @@ Repeat for every workflow being implemented:
 - [ ] Return segment summaries and suggested actions grounded in segment characteristics.
 - [ ] Test missing values, invalid fields and a small valid dataset.
 
-## 2.4 — Sales & Demand Forecasting workflow
+## Deferred workflow (not a core option): Sales & Demand Forecasting
 
 - [ ] Choose public time-ordered sales/demand data.
 - [ ] Validate date and target columns, time frequency, gaps and duplicates.
@@ -254,7 +253,7 @@ Repeat for every workflow being implemented:
 - [ ] Avoid causal claims about why sales rose/fell unless evidence supports them.
 - [ ] Test insufficient history, invalid dates and malformed inputs.
 
-## 2.5 — Offers & Recommendation Targeting workflow
+## 2.4 — Offer & Campaign Recommendations workflow
 
 - [ ] Select a public transaction, product, rating or customer dataset appropriate to the intended task.
 - [ ] Decide whether the prototype provides product recommendations, customer targeting, offer-rule suggestions or another clearly bounded function.
@@ -263,7 +262,7 @@ Repeat for every workflow being implemented:
 - [ ] Do not claim that an offer will cause conversion or incremental revenue without experimental evidence.
 - [ ] Test missing product/customer fields and empty/no-match results.
 
-## 2.6 — Loss, Risk & Anomaly Detection workflow
+## Deferred workflow (not a core option): Loss, Risk & Anomaly Detection
 
 - [ ] Choose a public dataset relevant to transactions, operations, loss or risk.
 - [ ] Define what an “anomaly” means for this dataset and what the method can detect.
@@ -302,7 +301,7 @@ Repeat for every workflow being implemented:
 - [ ] Create a clean ChatGPT-style conversational layout with readable messages, input area, loading state and error feedback.
 - [ ] Make the initial greeting clear and friendly; ask the user's name optionally, not as a barrier.
 - [ ] Display **“How may I assist you today?”** with six visible options.
-- [ ] Ensure all five core options remain easy to find; “Anything Else” is the sixth option.
+- [ ] Ensure all four priority workflows remain easy to find; “Anything Else” is the separate general entry.
 - [ ] Keep layout usable on desktop and mobile widths.
 
 ## 3.2 — Guided workflow conversations
@@ -317,7 +316,7 @@ Repeat for every workflow being implemented:
 - [ ] Show a progress/loading state while processing.
 - [ ] Present findings, predictions or summaries separately from recommendations and limitations.
 - [ ] Do not display made-up charts, probabilities, metrics or explanations.
-- [ ] Allow the user to start a new question or return to the six options.
+- [ ] Allow the user to start a new question or return to the four priority workflows plus “Anything Else”.
 - [ ] “Anything Else” asks clarifying questions and falls back honestly when the requested capability is unsupported.
 
 ## 3.3 — Results and accessibility
@@ -330,7 +329,7 @@ Repeat for every workflow being implemented:
 
 ### Phase 3 exit gate
 
-- [ ] Greeting and all six options work.
+- [ ] Greeting and all four priority workflows plus “Anything Else” are accessible.
 - [ ] Each implemented workflow asks the correct questions.
 - [ ] UI sends valid requests to the API and shows real responses.
 - [ ] Errors are understandable and the interface remains responsive.
@@ -396,8 +395,8 @@ Repeat for every workflow being implemented:
 
 ## 5.1 — End-to-end test matrix
 
-- [ ] First-time visit → greeting → six options.
-- [ ] Each of the five core options can be selected.
+- [ ] First-time visit → greeting → four priority workflows plus “Anything Else”.
+- [ ] Each of the four priority workflows and the separate “Anything Else” option can be selected.
 - [ ] Each workflow requests only its defined required inputs.
 - [ ] Valid request returns real analysis/prediction output.
 - [ ] Invalid manual input produces a useful error.
@@ -417,7 +416,7 @@ Repeat for every workflow being implemented:
 ## 5.2 — Demo and pitch readiness
 
 - [ ] Prepare a concise story: business problem → assistant → selected workflow → public data/input → real result → recommendation → limitations/impact.
-- [ ] Demonstrate the five core options in the UI.
+- [ ] Demonstrate the four priority workflows and the “Anything Else” entry in the UI.
 - [ ] Run the most reliable end-to-end workflow live.
 - [ ] Demonstrate other workflows only to the extent they are actually implemented and tested.
 - [ ] Clearly explain why public datasets are used: no private company data is assumed at prototype stage.
@@ -454,9 +453,9 @@ Update this board as work proceeds. Do not mark a workflow complete just because
 |---|---|---|---|---|---|
 | Customer Churn & Retention | [ ] | [ ] | [ ] | [ ] | Not started |
 | Customer Segmentation | [ ] | [ ] | [ ] | [ ] | Not started |
-| Sales & Demand Forecasting | [ ] | [ ] | [ ] | [ ] | Not started |
+| Sales & Demand Forecasting (deferred; not core MVP) | N/A | N/A | N/A | N/A | Deferred |
 | Offers & Recommendation Targeting | [ ] | [ ] | [ ] | [ ] | Not started |
-| Loss, Risk & Anomaly Detection | [ ] | [ ] | [ ] | [ ] | Not started |
+| Loss, Risk & Anomaly Detection (deferred; not core MVP) | N/A | N/A | N/A | N/A | Deferred |
 | Anything Else (bounded general entry) | N/A | [ ] | [ ] | [ ] | Not started |
 | WhatsApp channel | [ ] | [ ] | [ ] | [ ] | Blocked until platform prerequisites are confirmed |
 
@@ -489,6 +488,6 @@ A task is done only when:
 
 <div align="center">
 
-**DECISIONNEX AI · Five focused business workflows. One conversational assistant. Evidence before claims.**
+**DECISIONNEX AI · Four priority business workflows plus Anything Else. One conversational assistant. Evidence before claims.**
 
 </div>
