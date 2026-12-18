@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/decisionnex-ai-logo.png" alt="DecisionNex AI logo" width="760" />
+  <img src="decisionnex-ai-logo.png" alt="DecisionNex AI logo" width="760" />
 
   # DecisionNex AI
   ### Selected Public Datasets for the Five Core Business Workflows
